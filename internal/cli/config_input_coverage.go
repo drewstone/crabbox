@@ -75,6 +75,7 @@ var canonicalConfigInputOwners = [...]configInputOwner{
 	"sprites",
 	"ssh",
 	"superserve",
+	"tangle",
 	"tart",
 	"tencentcloud",
 	"tenki",

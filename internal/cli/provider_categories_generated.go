@@ -76,6 +76,7 @@ var benchmarkProviderCategories = map[string]string{
 	"ssh":                        "byo-ssh",
 	"ssh-host":                   "byo-ssh",
 	"superserve":                 "delegated-sandbox",
+	"tangle":                     "delegated-sandbox",
 	"tart":                       "local-vm",
 	"tencentcloud":               "direct-cloud",
 	"tenki":                      "direct-cloud",

@@ -239,7 +239,7 @@ access; discover them with `crabbox providers --feature url-bridge`.
 
 ## Providers
 
-**86 built-in providers plus the `external` plugin contract: 87 catalog entries.**
+**87 built-in providers plus the `external` plugin contract: 88 catalog entries.**
 The groups below follow the compiled catalog and link to each provider's setup
 and limitations. Some adapters delegate execution; service-control adapters do
 not run arbitrary commands. SSH, desktops, snapshots, and cleanup are not uniform.
@@ -316,6 +316,7 @@ Catalog category: `delegated-sandbox`.
 | [orgo](docs/providers/orgo.md) | Linux computer execution through HTTP; no Crabbox workspace sync. |
 | [smolvm](docs/providers/smolvm.md) | Lightweight hosted microVM execution. |
 | [superserve](docs/providers/superserve.md) | Hosted delegated Linux sandbox. |
+| [tangle](docs/providers/tangle.md) | Hosted delegated Linux sandbox execution. |
 | [tensorlake](docs/providers/tensorlake.md) | Hosted Firecracker-backed delegated execution. |
 | [upstash-box](docs/providers/upstash-box.md) | Hosted short-lived delegated sandbox. |
 | [vercel-sandbox](docs/providers/vercel-sandbox.md) | Hosted delegated Linux microVM execution. |

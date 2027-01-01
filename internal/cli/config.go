@@ -201,6 +201,7 @@ type Config struct {
 	isloMemoryMBExplicit          bool
 	isloDiskGBExplicit            bool
 	Freestyle                     FreestyleConfig
+	Tangle                        TangleConfig
 	Tenki                         TenkiConfig
 	Tensorlake                    TensorlakeConfig
 	WarpBuild                     WarpBuildConfig
@@ -1691,6 +1692,7 @@ func baseConfig() Config {
 		Islo:              initialIsloConfig(isloImage),
 		Wandb:             defaultWandbConfig(),
 		Freestyle:         defaultFreestyleConfig(),
+		Tangle:            defaultTangleConfig(),
 		Tenki:             defaultTenkiConfig(),
 		Tensorlake:        defaultTensorlakeConfig(),
 		WarpBuild:         defaultWarpBuildConfig(),
@@ -1851,6 +1853,7 @@ type fileConfig struct {
 	Orgo                     *fileOrgoConfig                     `yaml:"orgo,omitempty"`
 	Islo                     *fileIsloConfig                     `yaml:"islo,omitempty"`
 	Freestyle                *fileFreestyleConfig                `yaml:"freestyle,omitempty"`
+	Tangle                   *fileTangleConfig                   `yaml:"tangle,omitempty"`
 	Tenki                    *fileTenkiConfig                    `yaml:"tenki,omitempty"`
 	Tensorlake               *fileTensorlakeConfig               `yaml:"tensorlake,omitempty"`
 	WarpBuild                *fileWarpBuildConfig                `yaml:"warpbuild,omitempty"`
@@ -3429,6 +3432,13 @@ func applyFileConfigWithTrustAndProviderSource(cfg *Config, file fileConfig, tru
 			return err
 		}
 	}
+	{
+		applied, err := cfg.Tangle.applyFile(file.Tangle, trusted)
+		recordConfigInput(cfg, "tangle", inputSource, applied.InputAccepted)
+		if err != nil {
+			return err
+		}
+	}
 	if err := applyTenkiFileConfig(cfg, file.Tenki, inputSource, credentialSource); err != nil {
 		return err
 	}
@@ -4749,6 +4759,13 @@ func applyEnv(cfg *Config) error {
 	{
 		applied, err := cfg.Freestyle.applyEnv()
 		recordConfigInput(cfg, "freestyle", configInputEnvironment, applied.InputAccepted)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		applied, err := cfg.Tangle.applyEnv()
+		recordConfigInput(cfg, "tangle", configInputEnvironment, applied.InputAccepted)
 		if err != nil {
 			return err
 		}

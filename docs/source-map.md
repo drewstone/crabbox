@@ -155,7 +155,8 @@ Delegated-run providers (no SSH lease):
   `internal/providers/e2b`, `internal/providers/islo`, `internal/providers/modal`,
   `internal/providers/opencomputer`, `internal/providers/cloudrunsandbox`,
   `internal/providers/anthropicsandboxruntime`,
-  `internal/providers/tensorlake`, `internal/providers/upstashbox`,
+  `internal/providers/tensorlake`, `internal/providers/tangle`,
+  `internal/providers/upstashbox`,
   `internal/providers/warpbuild`,
   `internal/providers/blacksmith`, `internal/providers/wandb`
 - Superserve delegated lifecycle, archive sync, data-plane file upload, exec,

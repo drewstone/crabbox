@@ -1082,6 +1082,21 @@
     "auth": "Tenki CLI browser auth and Tenki-managed SSH key/cert files; managed remote sandbox provider",
     "docs": "tenki.md"
   },
+  "tangle": {
+    "status": "built-in",
+    "category": "delegated-sandbox",
+    "substrate": "Tangle Sandbox Linux runtime",
+    "location": "provider-managed",
+    "ssh": "no",
+    "sync": "archive-sync",
+    "gpu": "optional",
+    "lifecycle": "Tangle",
+    "cleanup": "sandbox delete",
+    "bestFit": "Hosted delegated Linux sandbox execution",
+    "caveat": "No Crabbox-managed SSH path; Tangle SSH uses a WebSocket proxy",
+    "auth": "API key via TANGLE_API_KEY; delegated remote sandbox auth",
+    "docs": "tangle.md"
+  },
   "tensorlake": {
     "status": "built-in",
     "category": "delegated-sandbox",

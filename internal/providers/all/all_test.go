@@ -1597,6 +1597,7 @@ func allBuiltInProviderNames() []string {
 		"ssh",
 		"ssh-host",
 		"superserve",
+		"tangle",
 		"tart",
 		"tencentcloud",
 		"tenki",
